@@ -23,5 +23,8 @@
   "homepage": "https://github.com/Cat27182818/000proj#readme",
   "devDependencies": {
     "vite": "^8.4.1"
+  },
+  "dependencies": {
+    "animejs": "^5.0.0"
   }
 }
