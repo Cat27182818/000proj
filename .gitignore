@@ -1,5 +1,10 @@
 # dependencies
 node_modules/
+backend/.venv
+
+# cache
+backend/__pycache__
+*.py[cod]
 
 # next.js
 .next/
