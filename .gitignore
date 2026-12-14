@@ -1,4 +1,9 @@
-tmp
+# analyze
+tmp/
+
+# db
+backend/*.db
+
 
 # dependencies
 node_modules/

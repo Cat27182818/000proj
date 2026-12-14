@@ -1,12 +1,19 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
-from pypinyin import lazy_pinyin, Style
+# ---
 from snownlp import SnowNLP
+from pypinyin import lazy_pinyin, Style
+# ---
+from storage import init_db, save_record, get_history
+from datetime import datetime
+# ---
 
 
 app = FastAPI()
+init_db()
 
+# CORS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000"],
@@ -34,8 +41,9 @@ profile = {
 class AnalyzeRequest(BaseModel):
     text: str
 
-
+# 接口
 @app.get("/api/profile")
+# 业务
 def get_profile():
     return profile
 
@@ -48,16 +56,23 @@ def score_label(score):
     else:
         return "中性"
 
-
+# 接口
 @app.post("/api/analyze")
+# 业务
 def analyze(req: AnalyzeRequest):
     text = req.text
     score = round(SnowNLP(text).sentiments, 2)
-    return {
+    result = {
         "text": text,
         "score": score,
         "label": score_label(score),
         "pinyin": " ".join(lazy_pinyin(text, style=Style.TONE)),
+        "created_at": datetime.now().isoformat(timespec="seconds")
     }
+    save_record(result)
+    return result
 
 
+@app.get("/api/history")
+def history():
+    return get_history(10)
