@@ -1,5 +1,6 @@
 # analyze
 tmp/
+tmp.txt
 
 # db
 backend/*.db
