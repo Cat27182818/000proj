@@ -1,0 +1,23 @@
+name: 工作流的名字
+
+on: 什么时候触发这个工作流
+
+permissions: 权限
+
+jobs:
+  jobname1:
+    runs-on: 要什么样的电脑
+    steps:
+      - name: 步骤名称
+        uses: 调用哪个现成的动作
+        with: 给这个动作传哪些参数
+
+      - name: 步骤名称
+        run: 执行什么命令
+
+      - name: 步骤名称
+        env: 给这一步设置哪些环境变量
+        run: 执行什么命令
+  jobname2:
+    runs-on: 要什么样的电脑
+    steps: ...
