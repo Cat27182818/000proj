@@ -12,3 +12,8 @@ export const home = {
     learning: "零到全栈",
   },
 };
+
+export const textLab = {
+  heroTitle: "文字实验室",
+  heroSubtitle: "拼音和情绪，挖掘中文里的细节",
+};

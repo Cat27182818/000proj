@@ -25,6 +25,7 @@ dist/
 # editor
 .vscode/*
 !.vscode/extensions.json
+.workbuddy/*
 
 # misc
 .DS_Store

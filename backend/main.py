@@ -61,6 +61,7 @@ profile = {
 }
 
 
+
 class AnalyzeRequest(BaseModel):
     text: str
 
