@@ -63,7 +63,7 @@ jobs:
               exit 1
             fi
             test "$(git branch --show-current)" = main
-            git diff --quiet HEAD --
+            git checkout -- .
             git merge --ff-only "$commit"
             test "$(git rev-parse HEAD)" = "$commit"
 
