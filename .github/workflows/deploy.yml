@@ -56,7 +56,7 @@ jobs:
           server: ${{ vars.DEPLOY_USER }}@${{ vars.DEPLOY_HOST }}
         run: |
           git bundle create /tmp/site.bundle main
-          scp -q /tmp/site.bundle "$server:/tmp/site.bundle"
+          rsync -az --timeout=60 /tmp/site.bundle "$server:/tmp/site.bundle"
           ssh "$server" bash -se -- "$GITHUB_SHA" <<'UBUNTU'
             cd ~/000proj
             commit=$1
