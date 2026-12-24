@@ -8,7 +8,7 @@ export const home = {
     linkLabel: "打开作品",
   },
   identity: {
-    motto: "已识乾坤大，尤怜草木青",
+    motto: "已识乾坤大哒哒哒哒哒哒达瓦哒哒哒，尤怜草木青",
     learning: "零到全栈",
   },
 };
